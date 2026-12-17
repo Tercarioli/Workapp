@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "RITMO · Home & Park",
+  "short_name": "Ritmo",
+  "lang": "es",
+  "description": "Tu entrenamiento personal, en casa y en el parque.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101110",
+  "theme_color": "#101110",
+  "icons": [
+    {"src":"192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+  ]
+}

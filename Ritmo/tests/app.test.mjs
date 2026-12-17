@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {build,all} from '../model.mjs';
+test('vistas, registro, persistencia y cambio de ruta',async()=>{
+  const d=build(0,0,3);
+  const data={start:'2026-01-05',days:{'2026-01-05':d}};
+  const store=new Map([['ritmo',JSON.stringify(data)]]);
+  const elements=new Map(), eventHandlers={};
+  function element(){return {innerHTML:'',textContent:'',hidden:true,dataset:{},classList:{add(){},remove(){}},focus(){},querySelectorAll(){return []},addEventListener(type,cb){eventHandlers[type]=cb}}}
+  const doc={querySelector(s){if(!elements.has(s))elements.set(s,element());return elements.get(s)}};
+  globalThis.document=doc;
+  globalThis.localStorage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)};
+  globalThis.location={hash:'#rutina?fecha=2026-01-05',protocol:'http:'};
+  globalThis.window={addEventListener:(t,cb)=>eventHandlers[t]=cb};
+  globalThis.scrollTo=()=>{};
+  await import('../app.mjs');
+  const main=doc.querySelector('#main');
+  assert.match(main.innerHTML,/Fuerza/);
+  assert.match(main.innerHTML,/Dominadas/);
+  eventHandlers.change({target:{dataset:{value:'0'},value:'3'}});
+  eventHandlers.click({target:{closest:()=>({dataset:{check:'0'}})}});
+  const saved=JSON.parse(store.get('ritmo'));
+  assert.equal(all(saved.days['2026-01-05'])[0][2],3);
+  assert.equal(all(saved.days['2026-01-05'])[0][3],true);
+  assert.match(doc.querySelector('#level').innerHTML,/5 XP/);
+  location.hash='#calendario?fecha=2026-01-05';eventHandlers.hashchange();
+  assert.match(main.innerHTML,/Historial/);assert.match(main.innerHTML,/1\/27/);
+  location.hash='#progreso?fecha=2026-01-05';eventHandlers.hashchange();
+  assert.match(main.innerHTML,/Mejor serie/);assert.match(main.innerHTML,/Total 3/);
+});

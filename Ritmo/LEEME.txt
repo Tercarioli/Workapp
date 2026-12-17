@@ -1,0 +1,2 @@
+RITMO / Home & Park
+Consultá README.md para iniciar la aplicación local, instalar en iPhone, respaldar datos y desplegar en Vercel.
